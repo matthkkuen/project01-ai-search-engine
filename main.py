@@ -2,21 +2,20 @@ def display_banner():
     print("================================")
     print("  AI SEARCH ENGINE v0.1")
     print("================================")
-    pass
 
 
 def main():
     display_banner()
-    print("Type 'exit to quit.")
+    print("Type 'exit' to quit.")
 
     while True:
-        query = input("Search: ")
+        query = input("Search: ").strip()
 
-        if query.lower() == "exit":
+        if query.lower() in ("exit", "quit"):
             print("Goodbye!")
             break
 
-        elif query == " " or query is None:
+        elif not query:
             print("Please enter a valid query.")
             continue
         
