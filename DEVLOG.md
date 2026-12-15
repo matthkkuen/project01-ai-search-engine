@@ -89,3 +89,51 @@ Integrate the Tavily Search API to retrieve real-world web search results.
 
 ### Next Step
 Implement structured search result processing and formatting.
+
+---
+
+## Milestone 04 — Data Processing
+
+### Implementation
+- Created a dedicated `processor.py` module.
+- Extracted essential fields from raw API responses.
+- Implemented descending relevance-based ranking.
+- Added configurable minimum relevance score filtering.
+- Integrated the data processing pipeline with the CLI.
+- Improved terminal output with numbered results, URLs and formatted relevance scores.
+- Added empty search result handling.
+
+### Challenges & Solutions
+
+**Separation of responsibilities**
+
+The initial extraction function also performed result sorting.
+
+Solution: Separated extraction, ranking and filtering into independent functions to improve modularity and testability.
+
+**Raw search result presentation**
+
+Displaying raw Python dictionaries made search results difficult to read.
+
+Solution: Used formatted strings and enumeration to present structured, readable search results.
+
+### Lessons Learned
+- Nested dictionaries and lists
+- Dictionary `.get()` method
+- Lambda functions
+- Sorting and filtering
+- Algorithm time and space complexity
+- Mock data testing
+- Python string formatting
+- Separation of concerns
+
+### Current Limitations
+- Relevance filtering uses a fixed default threshold.
+- Relevance scores do not measure source reliability.
+- No LLM-generated answers.
+- Limited exception handling.
+
+### Next Step
+Integrate the Gemini API to generate contextual answers using processed web search results.
+
+---
