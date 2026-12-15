@@ -1,3 +1,5 @@
+from search import search_web
+
 def display_banner():
     print("================================")
     print("  AI SEARCH ENGINE v0.1")
@@ -21,6 +23,8 @@ def main():
         
         else:
             print(f"Searching for: {query}")
+            results = search_web(query)
+            print("Results:", results)
 
 
 
