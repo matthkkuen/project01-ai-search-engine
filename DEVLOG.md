@@ -137,3 +137,66 @@ Solution: Used formatted strings and enumeration to present structured, readable
 Integrate the Gemini API to generate contextual answers using processed web search results.
 
 ---
+
+## Milestone 05 — LLM Integration
+
+### Implementation
+- Integrated the Google Gemini API using the official Python SDK.
+- Configured secure Gemini API key management.
+- Implemented `build_context()` to convert processed search results into textual context.
+- Implemented `build_prompt()` to construct grounded prompts using retrieved information.
+- Implemented `generate_answer()` to generate AI-powered responses.
+- Added early return handling for empty search results.
+- Integrated the LLM module with the existing search and data processing pipeline.
+- Successfully implemented a basic Retrieval-Augmented Generation (RAG) architecture.
+
+### Challenges & Solutions
+
+**Incorrect loop indentation**
+
+The initial context construction function only retained the final search result.
+
+Solution: Moved the append operation inside the loop to preserve all retrieved sources.
+
+**Variable scope**
+
+The answer generation function attempted to access a prompt variable defined inside another function.
+
+Solution: Used function return values to explicitly pass context and prompt data between functions.
+
+**Unreachable code**
+
+Empty result validation was initially placed after a return statement in the prompt construction function.
+
+Solution: Moved the validation into the answer generation function as a guard clause.
+
+### First Successful End-to-End RAG Search
+
+- Query: "where is nottingham"
+- Retrieved sources: 5
+- Search API response time: 0.64 seconds
+- Highest relevance score: 0.8344
+- AI answer generation: Successful
+
+### Lessons Learned
+- Retrieval-Augmented Generation (RAG)
+- Prompt engineering
+- Context augmentation
+- LLM API integration
+- Python SDK usage
+- Variable scope and indentation
+- Guard clauses and early returns
+- End-to-end integration testing
+
+### Current Limitations
+- Inline citations are not consistently generated or validated.
+- Search sources may contain conflicting information.
+- Source credibility is not independently assessed.
+- Markdown formatting is displayed as plain text.
+- Total processing time is not measured.
+- Limited exception handling.
+
+### Next Step
+Implement consistent inline citations and source reference validation.
+
+---
