@@ -1,10 +1,11 @@
 from search import search_web
 from processor import extract_results, rank_results, filter_results
 from llm import generate_answer
+from citations import extract_citations, validate_citations, get_cited_sources
 
 def display_banner():
     print("================================")
-    print("  AI SEARCH ENGINE v0.3")
+    print("  AI SEARCH ENGINE v0.4")
     print("================================")
 
 
@@ -41,16 +42,32 @@ def main():
             print("\nAI ANSWER:")
             print(answer)
 
-            print("\nSOURCES:")
+            citations = extract_citations(answer)
+            valid, invalid = validate_citations(citations, filtered)
+            sources = get_cited_sources(valid, filtered)
 
-            response_time = results.get("response_time", 0)
-            print(f"\nFound {len(filtered)} results in {response_time:.2f} seconds:")
+            print(f"\nCitation check: {len(valid)} valid, "
+                f"{len(invalid)} invalid references.")
 
-            for index, result in enumerate(filtered, start=1):
-                print(f"\n{index}. {result['title']}")
-                print(f"   URL: {result['url']}")
-                print(f"   Relevance Score: {result['score']:.4f}")
-                
+            if not citations:
+                print("Warning: No citations found in the AI answer.")
+
+            if invalid:
+                print(f"Warning: Invalid citation references: {invalid}")
+
+            if sources:
+                print("\nCITED SOURCES:")
+
+                for source in sources:
+                    print(f"[{source['citation']}] {source['title']}")
+                    print(f"    {source['url']}")
+            else:
+                print("\nRETRIEVED SOURCES (UNCITED):")
+
+                for index, result in enumerate(filtered, start=1):
+                    print(f"[{index}] {result['title']}")
+                    print(f"    {result['url']}")
+
             print()
 
 
