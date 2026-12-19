@@ -1,9 +1,10 @@
 from search import search_web
 from processor import extract_results, rank_results, filter_results
+from llm import generate_answer
 
 def display_banner():
     print("================================")
-    print("  AI SEARCH ENGINE v0.2")
+    print("  AI SEARCH ENGINE v0.3")
     print("================================")
 
 
@@ -33,6 +34,14 @@ def main():
             if not filtered:
                 print("No relevant results found.")
                 continue
+
+            print("\nGenerating AI answer...")
+            answer = generate_answer(query, filtered)
+
+            print("\nAI ANSWER:")
+            print(answer)
+
+            print("\nSOURCES:")
 
             response_time = results.get("response_time", 0)
             print(f"\nFound {len(filtered)} results in {response_time:.2f} seconds:")

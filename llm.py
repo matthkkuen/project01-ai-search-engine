@@ -66,33 +66,3 @@ def generate_answer(query: str, results: list) -> str:
 
     return response.output_text or "No answer generated."
 
-
-if __name__ == "__main__":
-    mock_results = [
-        {
-            "title": "Nottingham",
-            "url": "https://en.wikipedia.org/wiki/Nottingham",
-            "content": "Nottingham is a city in England.",
-            "score": 0.95
-        },
-        {
-            "title": "Nottingham Location",
-            "url": "https://example.com/nottingham",
-            "content": "Nottingham is in the East Midlands.",
-            "score": 0.85
-        }
-    ]
-
-    query = "Where is Nottingham?"
-
-    context = build_context(mock_results)
-    print("CONTEXT:")
-    print(context)
-
-    prompt = build_prompt(query, context)
-    print("\nPROMPT:")
-    print(prompt)
-
-    print("\nAI ANSWER:")
-    answer = generate_answer(query, mock_results)
-    print(answer)
