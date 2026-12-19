@@ -34,6 +34,20 @@ def build_prompt(query: str, context: str) -> str:
     If evidence is insufficient, say so.
     Do not invent facts or sources.
 
+    Cite factual claims using source numbers in square brackets,
+    such as [1] or [2].
+
+    When citing multiple sources, use [1][2] instead of [1, 2].
+
+    Only cite sources that support the claim.
+    Never cite a source number that does not exist.
+
+    If sources contain conflicting information, explain the
+    disagreement and cite the respective sources.
+
+    If the sources are insufficient, state that clearly.
+    Do not invent citations.
+
     Search Results:
     {context}
 
