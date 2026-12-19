@@ -200,3 +200,67 @@ Solution: Moved the validation into the answer generation function as a guard cl
 Implement consistent inline citations and source reference validation.
 
 ---
+
+## Milestone 06 — Source Citations
+
+### Implementation
+- Created a dedicated `citations.py` module.
+- Implemented regular expression-based citation extraction.
+- Removed duplicate citations while preserving their original order.
+- Implemented citation number validation.
+- Mapped valid citation numbers to their corresponding search results.
+- Improved prompt instructions to encourage consistent inline citations.
+- Added warnings for missing and invalid citations.
+- Implemented a fallback mechanism to display retrieved sources when no valid citations are available.
+- Integrated citation processing into the CLI.
+- Updated the application version to v0.4.
+
+### Challenges & Solutions
+
+**Incorrect citation mapping**
+
+Citation numbers start at 1, while Python list indices start at 0.
+
+Solution: Used `citation - 1` to access the corresponding search result.
+
+**Duplicate citations**
+
+AI-generated answers may reference the same source multiple times.
+
+Solution: Used `dict.fromkeys()` to remove duplicate citations while preserving their first occurrence order.
+
+**Conflicting information**
+
+Different web sources may provide inconsistent information.
+
+Solution: Updated prompt instructions to encourage the model to explain disagreements and cite the respective sources.
+
+### Successful End-to-End Test
+- Query: "where is nottingham"
+- Unique citations: 5
+- Valid references: 5
+- Invalid references: 0
+- Citation number validity: 100%
+- Source mapping: Successful
+
+### Lessons Learned
+- Regular expressions and pattern matching
+- Data validation
+- Order-preserving deduplication
+- List indexing and off-by-one errors
+- Source attribution
+- Citation hallucination detection
+- Prompt engineering
+- Fallback mechanisms
+
+### Current Limitations
+- Citation validation checks reference numbers rather than factual accuracy.
+- Source credibility is not independently assessed.
+- Unsupported citation formats may not be detected.
+- API exceptions are not fully handled.
+- Markdown formatting is displayed as plain text.
+
+### Next Step
+Implement robust exception handling and improve application reliability.
+
+---
