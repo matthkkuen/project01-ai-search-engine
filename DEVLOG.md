@@ -264,3 +264,36 @@ Solution: Updated prompt instructions to encourage the model to explain disagree
 Implement robust exception handling and improve application reliability.
 
 ---
+
+## Milestone 07 — Error Handling
+
+### Implementation
+- Implemented custom application exceptions.
+- Added Tavily and Gemini API error handling.
+- Handled network failures, timeouts, authentication errors, rate limits and server errors.
+- Implemented exception chaining.
+- Added automated unit tests using `unittest` and `unittest.mock`.
+- Implemented parameterised testing and regression testing.
+- Added graceful CLI termination using `KeyboardInterrupt` and `EOFError`.
+- Implemented graceful degradation to preserve search results when AI generation fails.
+- Updated the application version to v0.5.
+
+### Lessons Learned
+- Exception handling and inheritance
+- Exception chaining
+- HTTP status codes
+- Mocking and automated unit testing
+- Parameterised testing
+- Regression testing
+- Graceful degradation
+- Application reliability
+
+### Current Limitations
+- Automatic retries are not implemented.
+- API response schema validation remains limited.
+- Citation validation does not verify factual accuracy.
+
+### Next Step
+Complete project documentation and prepare the final release.
+
+---
