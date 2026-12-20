@@ -1,6 +1,7 @@
 import os
 from google import genai
 from dotenv import load_dotenv
+from exceptions import ConfigurationError, LLMError
 
 load_dotenv()
 
@@ -66,17 +67,49 @@ def generate_answer(query: str, results: list) -> str:
         return "No relevant information found."
 
     if not API_KEY:
-        raise ValueError("Gemini API key is missing.")
+        raise ConfigurationError("Gemini API key is missing.")
 
     context = build_context(results)
     prompt = build_prompt(query, context)
 
-    client = genai.Client(api_key=API_KEY)
+    try:
+        client = genai.Client(api_key=API_KEY)
 
-    response = client.interactions.create(
-        model=MODEL,
-        input=prompt
-    )
+        response = client.interactions.create(
+            model=MODEL,
+            input=prompt
+        )
 
-    return response.output_text or "No answer generated."
+        answer = response.output_text
+
+    except Exception as error:
+        status_code = getattr(error, "code", None)
+
+        if status_code is None:
+            status_code = getattr(error, "status_code", None)
+
+        if status_code == 400:
+            message = "Invalid Gemini API request."
+
+        elif status_code in (401, 403):
+            message = "Gemini authentication or permission failed."
+
+        elif status_code == 404:
+            message = "Gemini model or resource not found."
+
+        elif status_code == 429:
+            message = "Gemini API rate limit or quota exceeded."
+
+        elif isinstance(status_code, int) and 500 <= status_code < 600:
+            message = "Gemini service is temporarily unavailable."
+
+        else:
+            message = "Gemini request failed. Please try again."
+
+        raise LLMError(message) from error
+
+    if not isinstance(answer, str) or not answer.strip():
+        raise LLMError("Gemini returned an empty response.")
+
+    return answer
 
