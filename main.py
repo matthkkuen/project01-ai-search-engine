@@ -6,7 +6,7 @@ from exceptions import ConfigurationError, LLMError, SearchError
 
 def display_banner():
     print("================================")
-    print("  AI SEARCH ENGINE v0.5")
+    print("  AI SEARCH ENGINE v1.0.0")
     print("================================")
 
 
